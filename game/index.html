@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rizki's Last Delivery — a kampung maze game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <h1>Rizki's Last Delivery</h1>
+      <p id="tagline">One last order, five tangled kampung alleys, and a customer who rates every wrong turn.</p>
+    </div>
+    <div id="hud" aria-label="Run status">
+      <div class="stat"><span class="stat-label">Level</span><strong id="hud-level">1 · Pasar Malam</strong></div>
+      <div class="stat"><span class="stat-label">Time</span><strong id="hud-time">0:00</strong></div>
+      <div class="stat"><span class="stat-label">Steps</span><strong id="hud-steps">0</strong></div>
+      <div class="stat"><span class="stat-label">Map filled</span><strong id="hud-map">0%</strong></div>
+      <div class="stat"><span class="stat-label">Rating</span><strong id="hud-rating">★★★★★</strong></div>
+      <div class="stat"><span class="stat-label">Tips</span><strong id="hud-tips">0</strong></div>
+    </div>
+  </header>
+
+  <section id="stage">
+    <div id="board-wrap">
+      <canvas id="board" width="920" height="560" aria-label="Maze of kampung alleys"></canvas>
+      <div id="overlay" hidden>
+        <div id="overlay-card">
+          <p id="overlay-kicker">Last order of the night</p>
+          <h2 id="overlay-title">Deliver it hot, Rizki.</h2>
+          <p id="overlay-text"></p>
+          <div id="overlay-stars" aria-label="Stars earned"></div>
+          <button id="overlay-button" type="button">Start delivery</button>
+        </div>
+      </div>
+    </div>
+
+    <aside id="side">
+      <div id="minimap-box">
+        <div id="minimap-head"><span>Your map</span><span id="minimap-note">fills as you ride</span></div>
+        <canvas id="minimap" width="260" height="190" aria-label="Explored map"></canvas>
+      </div>
+      <p id="message" role="status">Find the glowing house. The food is getting cold.</p>
+      <div id="legend">
+        <p><span class="swatch swatch-rider"></span> Rizki, on his last run</p>
+        <p><span class="swatch swatch-home"></span> Customer's house — the way out</p>
+        <p><span class="swatch swatch-key"></span> Satpam's key opens the orange portal</p>
+        <p><span class="swatch swatch-flood"></span> Flood water slows the bike</p>
+        <p><span class="swatch swatch-tip"></span> A tip left on a doorstep</p>
+      </div>
+      <div id="controls">
+        <button id="btn-hint" type="button">Ask a local (H) · <span id="hint-count">3</span> left</button>
+        <button id="btn-restart" type="button">Restart level (R)</button>
+        <button id="btn-sound" type="button">Sound: on</button>
+      </div>
+      <p id="keys-help">Ride with <b>W A S D</b> or arrow keys. Click a mapped alley to ride back through streets you know. Bumping a wall, wading through flood, or asking for directions all cost rating — finish fast and clean for five stars.</p>
+      <ol id="route-list" aria-label="Tonight's route"></ol>
+    </aside>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
